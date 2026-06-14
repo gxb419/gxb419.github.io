@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>郭的个人博客</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- ========== 头部 ========== -->
+    <header class="header">
+        <h1>🚀 郭的个人博客</h1>
+        <p>记录学习与生活 | 实验七 · GitHub Pages 个人博客</p>
+    </header>
+
+    <!-- ========== 导航栏 ========== -->
+    <nav class="nav">
+        <div class="nav-inner">
+            <a href="#">🏠 首页</a>
+            <a href="#about">👤 关于</a>
+            <a href="#posts">📝 文章</a>
+            <a href="#image-test">🖼 图片引用实验</a>
+        </div>
+    </nav>
+
+    <!-- ========== 主内容区 ========== -->
+    <div class="container">
+
+        <!-- 顶部横幅图片 — 使用绝对路径 -->
+        <img class="hero-image" 
+             src="https://gxb419.github.io/images/hero.svg" 
+             alt="博客横幅">
+
+        <!-- 关于我 -->
+        <div class="card" id="about">
+            <h2>👤 关于我</h2>
+            <p>你好！我是一名热爱编程的学生，目前正在学习 Web 开发、Java、Spring Boot 等技术。</p>
+            <p>这个博客是我完成《实验七：利用 GitHub 发布个人博客》的成果。通过 GitHub Pages，我可以免费托管静态网站，无需购买服务器。</p>
+        </div>
+
+        <!-- 文章区 -->
+        <div class="card" id="posts">
+            <h2>📝 最新文章</h2>
+            
+            <h3>🔧 如何使用 GitHub Pages 搭建个人博客</h3>
+            <p>GitHub Pages 是 GitHub 提供的免费静态网页托管服务。只需创建一个名为 <code>用户名.github.io</code> 的仓库，推送 HTML 文件即可自动部署。</p>
+            <p><strong>步骤：</strong></p>
+            <ul>
+                <li>注册 GitHub 账号</li>
+                <li>创建 <code>username.github.io</code> 仓库</li>
+                <li>编写 HTML/CSS/JS 静态文件</li>
+                <li>git push 到仓库</li>
+                <li>访问 <code>https://username.github.io</code></li>
+            </ul>
+
+            <h3>🌐 Web 中的路径概念</h3>
+            <p>在 Web 开发中，路径分为两种：</p>
+            <ul>
+                <li><strong>绝对路径：</strong>以完整 URL 开头，如 <code>https://example.com/images/pic.png</code></li>
+                <li><strong>相对路径：</strong>相对于当前文件位置，如 <code>images/pic.png</code> 或 <code>../images/pic.png</code></li>
+            </ul>
+        </div>
+
+        <!-- ========== 图片引用实验（实验核心要求） ========== -->
+        <div class="card" id="image-test">
+            <h2>🖼 实验：绝对路径 vs 相对路径 引用图片</h2>
+            <p>以下两张图片分别使用了<strong>绝对路径</strong>和<strong>相对路径</strong>引用方式：</p>
+
+            <div class="image-demo">
+                <!-- 图片1：绝对路径 -->
+                <div class="demo-item">
+                    <img src="https://gxb419.github.io/images/hero.svg" 
+                         alt="绝对路径示例">
+                    <div class="label">
+                        ✅ 绝对路径<br>
+                        https://gxb419.github.io/images/hero.svg
+                    </div>
+                </div>
+
+                <!-- 图片2：相对路径 -->
+                <div class="demo-item">
+                    <img src="images/photo.svg" 
+                         alt="相对路径示例">
+                    <div class="label">
+                        ✅ 相对路径<br>
+                        images/photo.svg
+                    </div>
+                </div>
+            </div>
+
+            <h3>📋 HTML 代码对比</h3>
+            <div class="code-block">
+<span class="comment">&lt;!-- 绝对路径 — 从协议头开始写完整 URL --&gt;</span>
+&lt;<span class="tag">img</span> <span class="attr">src</span>=<span class="val">"https://gxb419.github.io/images/hero.svg"</span>&gt;
+
+<span class="comment">&lt;!-- 相对路径 — 相对于当前文件 (index.html) 的位置 --&gt;</span>
+&lt;<span class="tag">img</span> <span class="attr">src</span>=<span class="val">"images/photo.svg"</span>&gt;
+            </div>
+        </div>
+
+        <!-- 思考题 -->
+        <div class="card">
+            <h2>💡 思考题</h2>
+            
+            <h3>Q1：页面中是否可以引入本地绝对路径图片，如 d:/images/1.png？</h3>
+            <p><strong>答：不可以。</strong>原因如下：</p>
+            <ul>
+                <li>浏览器出于<strong>安全策略</strong>限制，不允许网页直接访问用户本地文件系统</li>
+                <li>即使使用 <code>file:///d:/images/1.png</code> 协议，现代浏览器也会阻止跨协议的文件访问（HTTP 页面不能引用 file:// 资源）</li>
+                <li>即使部署后其他用户访问，他们的电脑上也不存在 <code>d:/images/1.png</code> 这个文件</li>
+                <li>正确的做法是将图片放在项目目录中，使用<strong>相对路径</strong>引用</li>
+            </ul>
+
+            <h3>Q2：GitHub.io 为静态页面托管，如何为博客添加评论功能？</h3>
+            <p><strong>答：</strong>有以下几种方案：</p>
+            <ul>
+                <li><strong>Giscus：</strong>基于 GitHub Discussions 的评论系统，免费开源，需在仓库启用 Discussions 功能。用户需 GitHub 账号登录才能评论</li>
+                <li><strong>utterances：</strong>同样是基于 GitHub Issues 的轻量评论组件，评论数据存储在仓库的 Issues 中</li>
+                <li><strong>Disqus：</strong>第三方评论服务，免费版有广告，但配置简单、功能丰富</li>
+                <li><strong>Twikoo：</strong>基于云函数的评论系统，可部署到 Vercel 等平台，数据自托管</li>
+            </ul>
+            <p>推荐使用 <strong>Giscus</strong>，因为它是目前最流行的 GitHub Pages 评论方案，免费、无广告、数据归属自己。</p>
+        </div>
+
+    </div>
+
+    <!-- ========== 页脚 ========== -->
+    <footer class="footer">
+        <p>&copy; 2026 郭的个人博客 | Powered by GitHub Pages | 实验七</p>
+    </footer>
+
+</body>
+</html>
